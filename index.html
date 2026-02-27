@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Cabane de Brindille</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.162.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.162.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+  </div>
+
+  <!-- Crosshair -->
+  <div id="crosshair" class="hidden">+</div>
+
+  <!-- Interaction prompt -->
+  <div id="interaction-prompt" class="hidden">
+    <span id="prompt-text">Appuyer [E] pour interagir</span>
+  </div>
+
+  <!-- Note display overlay -->
+  <div id="note-overlay" class="hidden">
+    <div id="note-content">
+      <h2 id="note-title"></h2>
+      <div id="note-text"></div>
+      <button id="note-close">Fermer [ESC]</button>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="notes-counter">Notes: <span id="notes-found">0</span>/8</div>
+    <div id="room-name"></div>
+    <div id="flashlight-indicator">Lampe: ON</div>
+    <div id="battery-container">
+      <span id="battery-label">Batterie:</span>
+      <div id="battery-bar">
+        <div id="battery-fill"></div>
+      </div>
+      <span id="battery-text">100%</span>
+    </div>
+  </div>
+
+  <!-- Cinematic overlay -->
+  <div id="cinematic-overlay" class="hidden">
+    <div id="cinematic-text"></div>
+    <div id="cinematic-fade"></div>
+  </div>
+
+  <!-- Continue screen -->
+  <div id="continue-overlay" class="hidden">
+    <p class="continue-text">Cliquez pour continuer</p>
+  </div>
+
+  <!-- Start menu -->
+  <div id="menu-overlay">
+    <div id="menu">
+      <h1>La Cabane de Brindille</h1>
+      <p class="subtitle">Une foret. Une cabane. Quelque chose qui attend.</p>
+      <button id="btn-play" class="menu-btn">Jouer</button>
+      <div class="controls-info">
+        <p>ZQSD / WASD - Se deplacer</p>
+        <p>SHIFT - Courir</p>
+        <p>Souris - Regarder</p>
+        <p>E - Interagir</p>
+        <p>F - Lampe torche</p>
+        <p>ESC - Pause</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause menu -->
+  <div id="pause-overlay" class="hidden">
+    <div id="pause-menu">
+      <h2>Pause</h2>
+      <button id="btn-resume" class="menu-btn">Reprendre</button>
+    </div>
+  </div>
+
+  <!-- Ending overlay -->
+  <div id="ending-overlay" class="hidden">
+    <div id="ending-content">
+      <h1 id="ending-title"></h1>
+      <p id="ending-text"></p>
+      <button id="btn-restart" class="menu-btn">Recommencer</button>
+    </div>
+  </div>
+
+  <!-- Loading screen -->
+  <div id="loading" class="hidden">
+    <p>Chargement...</p>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
